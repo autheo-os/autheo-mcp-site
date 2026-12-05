@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060b0c">
+<title>Deploy &amp; change · Autheo MCP</title>
+<meta name="description" content="Deploy, redeploy, promote and configure DevHub projects from your AI, with a preview before every change. What has been tested against couchflare.com.">
+<link rel="canonical" href="https://autheo-mcp-site.shadw.app/deploy.html">
+<meta property="og:title" content="Deploy &amp; change · Autheo MCP">
+<meta property="og:description" content="Deploy, redeploy, promote and configure DevHub projects from your AI, with a preview before every change. What has been tested against couchflare.com.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html" aria-label="Autheo MCP home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 14 5h5l10 21h-7L16.5 14 11 26z" fill="currentColor"/><path d="M14 23h5v5h-5z" fill="currentColor"/></svg><span>autheo</span><small>MCP</small></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="deploy.html" aria-current=page>Deploy &amp; change</a><a href="quickstart.html">Quickstart</a></nav>
+<a class="gh" href="https://github.com/autheo-os/autheo-MCP">GitHub ↗</a>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="pagehead"><p class="eyebrow">Deploy and change</p><h1>Look first. Then confirm.</h1>
+<p>Six tools can change DevHub. They are off until you start the server with <code>AUTHEO_ENABLE_WRITES=1</code>, and each call is a preview until it carries <code>confirm=true</code>.</p></div>
+<section class="section" style="padding-top:36px" aria-labelledby="flow">
+<h2 id="flow">The flow</h2>
+<ol class="steps">
+<li><b>1</b><h3>Preview</h3><p>The tool returns the exact request it would send. Secret values show as hidden. Nothing is sent.</p></li>
+<li><b>2</b><h3>Confirm</h3><p>Repeat the call with <code>confirm=true</code>. A deploy returns a build id and the project name.</p></li>
+<li><b>3</b><h3>Follow</h3><p><code>autheo_devhub_wait_for_build</code> waits for ready, error or failed. <code>autheo_devhub_get_build_logs</code> shows the log.</p></li>
+</ol>
+<h3 style="margin-top:26px">An example</h3>
+<pre><code>autheo_devhub_deploy_git { "repo_url": "https://github.com/you/site" }
+→ dry_run: true, would_send: POST /v1/git/deploy { repo_url, project: "calm-heron-3fa9" }
+
+autheo_devhub_deploy_git { "repo_url": "https://github.com/you/site", "confirm": true }
+→ build_id: "dpl-…", project: "calm-heron-3fa9"
+
+autheo_devhub_wait_for_build { "build_id": "dpl-…" }
+→ state: "ready", alias: "calm-heron-3fa9.apps.autheo.com"</code></pre>
+</section>
+<section class="section" aria-labelledby="six">
+<h2 id="six">The six tools</h2>
+<ul class="wtools"><li><code>autheo_devhub_deploy_git</code>Deploy a public Git repository; leave the name empty for a random one</li><li><code>autheo_devhub_redeploy_project</code>Rebuild a project, with a fallback when the host&#x27;s redeploy route fails</li><li><code>autheo_devhub_promote_deployment</code>Promote a deployment, or roll production back to an earlier one</li><li><code>autheo_devhub_set_env_var</code>Set an environment variable (the value is never echoed)</li><li><code>autheo_devhub_delete_env_var</code>Remove an environment variable</li><li><code>autheo_devhub_attach_domain</code>Attach a custom domain to a project</li></ul>
+</section>
+<section class="section" aria-labelledby="st">
+<h2 id="st">Checked against DevHub at couchflare.com</h2>
+<p class="lead">Updated 2026-12-05. This table changes as the MCP and the hosted DevHub change.</p>
+<div class="status"><table><caption class="sr-only">What has been tested against the hosted DevHub</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">Health, overview, mesh, nodes</th><td><span class="pill ok">Works</span></td><td>Read with an API key. The mesh shows one node today.</td></tr><tr><th scope="row">Project settings and builds</th><td><span class="pill ok">Works</span></td><td>Read by project name; <code>wait_for_build</code> follows a build to ready.</td></tr><tr><th scope="row">Deploy a Git repository</th><td><span class="pill ok">Works</span></td><td>Deployed a public repo to a new project and followed the build to ready. A taken name gets a short suffix and a retry.</td></tr><tr><th scope="row">Redeploy a project</th><td><span class="pill ok">Works</span></td><td>The host's redeploy route answers 404, so the tool falls back to a git deploy with <code>redeploy=true</code>. Pass the project's <code>build_id</code>.</td></tr><tr><th scope="row">Write tools, preview</th><td><span class="pill ok">Works</span></td><td>A preview returns the request and sends nothing.</td></tr><tr><th scope="row">Listing deployments and projects</th><td><span class="pill warn">Workaround</span></td><td>The hosted API refuses this for an API key. Set <code>AUTHEO_DEVHUB_PROJECTS</code> to your project names.</td></tr><tr><th scope="row">Chain writes</th><td><span class="pill soon">Coming soon</span></td><td>They arrive with the chain going live again in December 2026.</td></tr></tbody></table></div>
+</section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><div class="footin">
+<span>Autheo MCP · 54 tools · 5 resources · checked 2026-12-05</span>
+<span><a href="https://github.com/autheo-os/autheo-MCP">Source ↗</a> &nbsp; <a href="https://github.com/autheo-os/autheo-mcp-site">Website source ↗</a></span>
+</div><div class="tree" aria-hidden="true"></div></div></footer>
+</body>
+</html>

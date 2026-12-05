@@ -91,7 +91,7 @@
     "name": "autheo_devhub_redeploy_project",
     "category": "DevHub",
     "mode": "Write",
-    "description": "Rebuild a project's latest source with its current settings. Previews unless confirm=true. The hosted DevHub currently answers 404 (no deployment to redeploy) for some projects that built fine; the error then says so.",
+    "description": "Rebuild a project's latest source with its current settings. If DevHub answers 404 (no deployment to redeploy, seen on the hosted DevHub), pass build_id of an earlier build of this project and the repository is deployed again with redeploy=true. Previews unless confirm=true.",
     "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
     "inputs": [
       {
@@ -107,6 +107,11 @@
       {
         "name": "use_cache",
         "type": "bool | None",
+        "required": false
+      },
+      {
+        "name": "build_id",
+        "type": "str | None",
         "required": false
       },
       {
@@ -422,6 +427,20 @@
     ]
   },
   {
+    "name": "autheo_devhub_get_logs",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Read the most recent request and control-plane events for the configured DevHub team (1-500).",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "limit",
+        "type": "int",
+        "required": false
+      }
+    ]
+  },
+  {
     "name": "autheo_devhub_get_project",
     "category": "DevHub",
     "mode": "Read",
@@ -434,6 +453,22 @@
         "required": true
       }
     ]
+  },
+  {
+    "name": "autheo_devhub_list_domains",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "List custom domains attached to the configured DevHub team.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": []
+  },
+  {
+    "name": "autheo_devhub_list_functions",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "List serverless functions registered for the configured DevHub team.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": []
   },
   {
     "name": "autheo_devhub_list_nodes",
@@ -533,6 +568,25 @@
       {
         "name": "view",
         "type": "str",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_wait_for_build",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Wait up to timeout_seconds (1-300) for a build to reach ready, error, failed or canceled; read-only polling that never starts a build.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "build_id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "timeout_seconds",
+        "type": "int",
         "required": false
       }
     ]
