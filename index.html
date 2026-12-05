@@ -398,9 +398,10 @@
             <tbody>
               <tr><th scope="row">Health, overview, mesh, nodes</th><td><b class="ok">Works</b></td><td>Read with an API key. The mesh shows one node today.</td></tr>
               <tr><th scope="row">Project settings and builds</th><td><b class="ok">Works</b></td><td>Read by project name.</td></tr>
+              <tr><th scope="row">Deploy a Git repository</th><td><b class="ok">Works</b></td><td>Deployed a public repo to a new project and followed the build to ready. Leave the name empty for a random one; a taken name gets a short suffix.</td></tr>
               <tr><th scope="row">Write tools, preview</th><td><b class="ok">Works</b></td><td>Previews return the request and send nothing.</td></tr>
               <tr><th scope="row">Listing deployments and projects</th><td><b class="warn">Workaround</b></td><td>The hosted API refuses this for an API key. Set <code>AUTHEO_DEVHUB_PROJECTS</code> to your project names.</td></tr>
-              <tr><th scope="row">Redeploy</th><td><b class="warn">Investigating</b></td><td>Two projects answered that they have no deployment to redeploy yet.</td></tr>
+              <tr><th scope="row">Redeploy</th><td><b class="warn">Host issue</b></td><td>DevHub answers 404 (no deployment to redeploy) even for a project that just built. Deploy again under a new name until it is fixed.</td></tr>
               <tr><th scope="row">Chain writes</th><td><b class="soon">Coming soon</b></td><td>They arrive with the chain going live again in December 2026.</td></tr>
             </tbody>
           </table>

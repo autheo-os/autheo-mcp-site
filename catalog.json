@@ -91,7 +91,7 @@
     "name": "autheo_devhub_redeploy_project",
     "category": "DevHub",
     "mode": "Write",
-    "description": "Rebuild a project's latest source with its current settings. Previews unless confirm=true.",
+    "description": "Rebuild a project's latest source with its current settings. Previews unless confirm=true. The hosted DevHub currently answers 404 (no deployment to redeploy) for some projects that built fine; the error then says so.",
     "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
     "inputs": [
       {
@@ -325,7 +325,7 @@
     "name": "autheo_devhub_deploy_git",
     "category": "DevHub",
     "mode": "Write",
-    "description": "Clone, build and deploy a public https Git repository to DevHub. Returns a build id; follow it with autheo_devhub_get_build and autheo_devhub_get_build_logs. Previews unless confirm=true. target is production or preview; omit it to classify by branch.",
+    "description": "Clone, build and deploy a public https Git repository to DevHub. Returns a build id; follow it with autheo_devhub_get_build and autheo_devhub_get_build_logs. Leave project empty for a random name (e.g. calm-heron-3fa9); if a name is taken a short suffix is added and the deploy retried. Previews unless confirm=true. target is production or preview; omit it to classify by branch.",
     "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
     "inputs": [
       {
