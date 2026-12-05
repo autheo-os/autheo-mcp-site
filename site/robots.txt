@@ -1,3 +1,4 @@
-User-agent: *
+User-Agent: *
 Allow: /
+
 Sitemap: https://autheo-mcp-site.shadw.app/sitemap.xml

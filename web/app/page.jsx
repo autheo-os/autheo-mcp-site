@@ -1,0 +1,45 @@
+import { Page } from '../components/Chrome';
+import { figureDesktop, figureMobile } from '../lib/figure';
+import { READS, TOTAL, N_WRITE, WORD } from '../lib/site';
+
+export const metadata = { alternates: { canonical: '/' } };
+
+export default function Home() {
+  return (
+    <Page page="index.html">
+      <div className="wrap">
+        <section className="hero" aria-labelledby="h1">
+          <p className="eyebrow">The Autheo context layer</p>
+          <h1 id="h1">Your AI, wired into <em>Autheo.</em></h1>
+          <div className="herorow">
+            <p className="lede">Read the chain, browse the Marketplace and inspect DevHub. Opt in, and it deploys too: every change previews first and needs your confirm.</p>
+            <div className="cta"><a className="btn" href="quickstart.html">Start building</a><a className="btn ghost" href="tools.html">Explore {TOTAL} tools</a></div>
+          </div>
+          <div className="fig" dangerouslySetInnerHTML={{ __html: figureDesktop() + figureMobile() }} />
+          <p className="figcap">Counts are read tools per domain, computed from the catalog. Orange is the confirm gate.</p>
+        </section>
+
+        <section className="section" aria-labelledby="dom">
+          <h2 id="dom">Three places it can reach.</h2>
+          <p className="lead">Each domain has its own page of tools, with what it needs to run.</p>
+          <div className="grid3">
+            <a className="dcard" data-c="blockchain" href="tools.html#blockchain"><span className="n">{READS.Blockchain}</span><h3>The chain</h3><p>Blocks, transactions, accounts and THEO balances through CometBFT RPC and Cosmos REST.</p><span className="go">See chain tools →</span></a>
+            <a className="dcard" data-c="marketplace" href="tools.html#marketplace"><span className="n">{READS.Marketplace}</span><h3>The Marketplace</h3><p>Listings, capacity, your orders, placement policies and settlement records. Estimates are local math, not quotes.</p><span className="go">See marketplace tools →</span></a>
+            <a className="dcard" data-c="devhub" href="deploy.html"><span className="n">{READS.DevHub + N_WRITE}</span><h3>DevHub</h3><p>Nodes, builds, logs, domains and functions to read. Deploy, redeploy, promote, set env vars and delete projects when you opt in.</p><span className="go">See deploy &amp; change →</span></a>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="how">
+          <h2 id="how">Look first. Then confirm.</h2>
+          <p className="lead">The {N_WRITE} tools that change DevHub are off until you start the server with <code>AUTHEO_ENABLE_WRITES=1</code>. Even then each call is a preview until you say so.</p>
+          <ol className="steps">
+            <li><b>1</b><h3>Preview</h3><p>Call the tool. It returns the exact request it would send, with secret values hidden, and sends nothing.</p></li>
+            <li><b>2</b><h3>Confirm</h3><p>Call it again with <code>confirm=true</code>. Only then does DevHub receive the change.</p></li>
+            <li><b>3</b><h3>Follow</h3><p>A deploy returns a build. <code>autheo_devhub_wait_for_build</code> and <code>autheo_devhub_get_build_logs</code> show it through.</p></li>
+          </ol>
+          <p style={{ marginTop: 22 }}><a className="btn ghost" href="deploy.html">What works today, tested against couchflare.com →</a></p>
+        </section>
+      </div>
+    </Page>
+  );
+}

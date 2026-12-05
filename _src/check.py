@@ -12,13 +12,15 @@ need(sv.get("outputDirectory") == "." and sv.get("framework") is None, "site/ver
 fl = j("fluid.json")
 need(fl.get("static_dir") == "site" and fl.get("routes") == [{"pattern": "/", "target": "static"}], "fluid.json")
 need('rel="icon"' in (R / "index.html").read_text(encoding="utf-8"), "root favicon link")
-cat = j("site/catalog.json"); names = {t["name"] for t in cat}
+need(not (R / "package.json").exists(), "root package.json would make hosts build it as a framework")
+need((S / "_next").is_dir() and (S / "favicon.svg").exists(), "site/ must hold the committed Next export and favicon")
+cat = j("web/data/catalog.json"); need(cat == j("site/catalog.json"), "site/catalog.json differs from web/data/catalog.json; run npm run build in web/"); names = {t["name"] for t in cat}
 need(len(cat) == len(names), "duplicate tool names")
-for p in S.glob("*.html"):
+for p in [q for q in S.glob("*.html") if not q.name.startswith("_") and q.name != "404.html"]:
     t = p.read_text(encoding="utf-8")
-    need('href="favicon.svg"' in t, f"{p.name} favicon")
+    need('rel="icon"' in t and "favicon.svg" in t, f"{p.name} favicon")
     need("<h1" in t, f"{p.name} h1")
-    for h in re.findall(r'href="([^"#:]+)(?:#[^"]*)?"', t):
+    for h in re.findall(r'href="([^"#:/][^"#:]*)(?:#[^"]*)?"', t):
         need((S / h).exists(), f"{p.name}: broken link {h}")
 tools = (S / "tools.html").read_text(encoding="utf-8")
 need(tools.count('class="tcard"') == len(cat), "tool card count")

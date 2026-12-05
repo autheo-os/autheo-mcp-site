@@ -1,10 +1,9 @@
 node_modules/
-dist/
-test-results/
-playwright-report/
-.vercel/
+.next/
+out/
 __pycache__/
 *.py[cod]
+.vercel/
 .env
 .env.*
 !.env.example
