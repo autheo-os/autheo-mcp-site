@@ -1,14 +1,14 @@
 # Autheo MCP website
 
-Standalone product/documentation website for [Autheo MCP](https://github.com/ThothDivision/autheo-mcp), contributed by [SolutionsAsService](https://github.com/SolutionsAsService).
+Standalone product/documentation website for [Autheo MCP](https://github.com/autheo-os/autheo-MCP), contributed by [SolutionsAsService](https://github.com/SolutionsAsService).
 
 The website files live **at the repository root**, not in a `frontend/` subdirectory.
-This static site explains the MCP server and its 39 registered tools. It does not
+This static site explains the MCP server, its 44 read-only tools and the 6 opt-in DevHub write tools. It does not
 host the Python MCP server, collect credentials, or execute Autheo operations.
 
 ## Deploy on Vercel
 
-Import **SolutionsAsService/autheo-mcp-site** with these project settings:
+Import **autheo-os/autheo-mcp-site** with these project settings:
 
 | Setting               | Value                                        |
 | --------------------- | -------------------------------------------- |
@@ -83,8 +83,8 @@ python3 scripts/catalog.py --source /path/to/autheo-mcp/src/autheo_mcp/server.py
 The generator reads `@mcp.tool` registrations without executing/importing the
 server. It retains curated explanations of legacy tools with limited capabilities.
 The initial snapshot corresponds to backend commit
-`2dc4fb39a822606bf187170a09f49b17642f1d0d` in ThothDivision/autheo-mcp.
+`2dc4fb39a822606bf187170a09f49b17642f1d0d` in autheo-os/autheo-MCP.
 
 The GitHub links and installation commands for the **Python MCP server** still
-point to ThothDivision/autheo-mcp intentionally. Website source and deployment
+point to autheo-os/autheo-MCP intentionally. Website source and deployment
 instructions point to this standalone repository.

@@ -102,7 +102,7 @@ try {
     element("a", "text-link", "Read the registered tools on GitHub ↗"),
   );
   list.firstChild.href =
-    "https://github.com/ThothDivision/autheo-mcp/blob/main/src/autheo_mcp/server.py";
+    "https://github.com/autheo-os/autheo-MCP/blob/main/src/autheo_mcp/server.py";
 }
 
 document.querySelectorAll("[data-scenario]").forEach((button) =>

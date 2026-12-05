@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "catalog.json"
+WRITE = {"autheo_devhub_deploy_git", "autheo_devhub_redeploy_project", "autheo_devhub_promote_deployment", "autheo_devhub_set_env_var", "autheo_devhub_delete_env_var", "autheo_devhub_attach_domain"}
 LOCAL = {"autheo_get_server_info", "autheo_get_integration_guide", "autheo_marketplace_categories"}
 CHAIN = {"autheo_get_network_status", "autheo_get_latest_block", "autheo_get_block", "autheo_get_transaction", "autheo_get_account", "autheo_get_balance"}
 LEGACY = {"autheo_compute_search", "autheo_storage_search", "autheo_get_provider", "autheo_get_provider_reputation"}
@@ -22,10 +23,11 @@ OVERRIDES = {
 
 def catalog(server):
     result = []
-    for item in ast.parse(server.read_text()).body:
+    for item in ast.walk(ast.parse(server.read_text())):
         if not isinstance(item, ast.AsyncFunctionDef):
             continue
-        if not any(isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and isinstance(d.func.value, ast.Name) and d.func.value.id == "mcp" and d.func.attr == "tool" for d in item.decorator_list):
+        # `@mcp.tool(...)` for the read-only surface; `@app.tool(...)` for the opt-in write tools.
+        if not any(isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and isinstance(d.func.value, ast.Name) and d.func.value.id in {"mcp", "app"} and d.func.attr == "tool" for d in item.decorator_list):
             continue
         name = item.name
         if name in CHAIN:
@@ -44,7 +46,9 @@ def catalog(server):
             access = "Local metadata only. No service endpoint or credentials required."
         if name.endswith("_quote"):
             access = "Legacy simulation only; returns unavailable pricing, never an authoritative checkout quote."
-        mode = "Local" if name in LOCAL else "Simulate" if "estimate_listing" in name or name.endswith("_quote") or "convert_" in name else "Read"
+        if name in WRITE:
+            access = "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access."
+        mode = "Write" if name in WRITE else "Local" if name in LOCAL else "Simulate" if "estimate_listing" in name or name.endswith("_quote") or "convert_" in name else "Read"
         args = item.args.args
         first_default = len(args) - len(item.args.defaults)
         inputs = [{"name": arg.arg, "type": ast.unparse(arg.annotation) if arg.annotation else "any", "required": i < first_default} for i, arg in enumerate(args)]
@@ -53,8 +57,9 @@ def catalog(server):
     featured = [
         "autheo_marketplace_list_listings", "autheo_devhub_list_deployments",
         "autheo_get_latest_block", "autheo_marketplace_estimate_listing",
-        "autheo_devhub_get_build_logs", "autheo_get_integration_guide",
+        "autheo_devhub_get_build_logs", "autheo_devhub_redeploy_project",
     ]
+    result.sort(key=lambda tool: tool["name"])
     result.sort(key=lambda tool: featured.index(tool["name"]) if tool["name"] in featured else len(featured))
     return result
 

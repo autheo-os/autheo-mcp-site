@@ -6,8 +6,8 @@ const catalog = JSON.parse(
   await readFile(new URL("../catalog.json", import.meta.url)),
 );
 test("catalog has unique names, complete metadata, and all supported domains", () => {
-  assert.equal(catalog.length, 39);
-  assert.equal(new Set(catalog.map((t) => t.name)).size, 39);
+  assert.equal(catalog.length, 50);
+  assert.equal(new Set(catalog.map((t) => t.name)).size, 50);
   assert.deepEqual([...new Set(catalog.map((t) => t.category))].sort(), [
     "Blockchain",
     "DevHub",
@@ -20,7 +20,7 @@ test("catalog has unique names, complete metadata, and all supported domains", (
   }
 });
 test("search combines category and case-insensitive multiword queries", () => {
-  assert.equal(filterTools(catalog, "All", "").length, 39);
+  assert.equal(filterTools(catalog, "All", "").length, 50);
   assert.ok(
     filterTools(catalog, "DevHub", "BUILD logs").some(
       (t) => t.name === "autheo_devhub_get_build_logs",
@@ -28,6 +28,16 @@ test("search combines category and case-insensitive multiword queries", () => {
   );
   assert.equal(filterTools(catalog, "Blockchain", "listing").length, 0);
   assert.equal(filterTools(catalog, "All", "<script>bad</script>").length, 0);
+});
+test("six write tools are marked Write, opt-in, and preview first", () => {
+  const writes = catalog.filter((t) => t.mode === "Write");
+  assert.equal(writes.length, 6);
+  for (const tool of writes) {
+    assert.match(tool.access, /AUTHEO_ENABLE_WRITES=1/);
+    assert.ok(tool.inputs.some((i) => i.name === "confirm" && !i.required));
+  }
+  assert.equal(filterTools(catalog, "Write", "").length, 6);
+  assert.ok(catalog.filter((t) => t.mode !== "Write").every((t) => t.category));
 });
 test("examples name real tools and only supported input keys", () => {
   for (const example of Object.values(examples)) {
@@ -42,16 +52,18 @@ test("client config is valid JSON with placeholder endpoints and no secrets", ()
   assert.deepEqual(server.args, ["-m", "autheo_mcp.server"]);
   assert.ok(server.command.startsWith("/absolute/path/"));
   assert.deepEqual(Object.keys(server.env).sort(), [
-    "AUTHEO_DEVHUB_URL",
+    "AUTHEO_DEVHUB_PROJECTS",
     "AUTHEO_MARKETPLACE_API_URL",
+    "AUTHEO_PROFILE",
     "AUTHEO_REST_URL",
     "AUTHEO_RPC_URL",
   ]);
   assert.ok(
-    Object.values(server.env).every((value) =>
-      new URL(value).hostname.endsWith(".example.com"),
-    ),
+    Object.entries(server.env)
+      .filter(([key]) => key.endsWith("_URL"))
+      .every(([, value]) => new URL(value).hostname.endsWith(".example.com")),
   );
+  assert.ok(!("AUTHEO_HIVE_API_KEY" in server.env));
 });
 test("local navigation targets and assets exist", async () => {
   const html = await readFile(

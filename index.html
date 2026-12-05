@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#f3f3eb" />
     <meta
       name="description"
-      content="Give your AI a clear view of Autheo. Explore 39 read-only and local simulation tools for the blockchain, Marketplace, and DevHub with Autheo MCP."
+      content="Give your AI a clear view of Autheo. Explore 44 read-only tools and 6 opt-in changes for the blockchain, Marketplace, and DevHub: look first, confirm before anything is deployed."
     />
     <meta property="og:title" content="Autheo MCP — The network, in context." />
     <meta
       property="og:description"
-      content="One connection. 39 tools. A clearer view of Autheo for your AI assistant."
+      content="One connection. 50 tools. Read the network, then deploy to DevHub when you opt in."
     />
     <meta property="og:type" content="website" />
     <title>Autheo MCP — The network, in context.</title>
@@ -30,9 +30,9 @@
       >
       <nav aria-label="Main navigation">
         <a href="#how-it-works">How it works</a
-        ><a href="#tools">Explore tools</a><a href="#quickstart">Quickstart</a>
+        ><a href="#tools">Explore tools</a><a href="#changes">Deploy &amp; change</a><a href="#quickstart">Quickstart</a>
       </nav>
-      <a class="repo-link" href="https://github.com/ThothDivision/autheo-mcp"
+      <a class="repo-link" href="https://github.com/autheo-os/autheo-MCP"
         >GitHub <span aria-hidden="true">↗</span></a
       >
     </header>
@@ -59,8 +59,8 @@
             >
           </div>
           <p class="hero-note">
-            <span class="small-shield" aria-hidden="true">◇</span> Read &amp;
-            simulate. No transactions. No surprises.
+            <span class="small-shield" aria-hidden="true">◇</span> Reads by
+            default. Changes only when you opt in and confirm.
           </p>
         </div>
         <div
@@ -102,8 +102,8 @@
         </div>
       </section>
       <div class="metrics wrap" aria-label="Server capabilities">
-        <div><strong>39</strong><span>purpose-built tools</span></div>
-        <div><strong>04</strong><span>context resources</span></div>
+        <div><strong>50</strong><span>tools: 44 read, 6 opt-in changes</span></div>
+        <div><strong>05</strong><span>context resources</span></div>
         <div><strong>03</strong><span>connected domains</span></div>
         <div class="metric-last">
           <span class="metric-mark">↗</span
@@ -155,8 +155,8 @@
             <span class="domain-icon">⌘</span><span class="card-index">03</span>
             <h3>Know your infrastructure.</h3>
             <p>
-              Inspect DevHub deployments, nodes, builds, and logs. Understand
-              what’s running without changing it.
+              Inspect DevHub deployments, nodes, builds, and logs. Then, if you
+              opt in, deploy, redeploy or roll back with a preview first.
             </p>
             <a href="#tools" data-category-link="DevHub"
               >Explore DevHub tools <span aria-hidden="true">↗</span></a
@@ -199,6 +199,14 @@
                 aria-pressed="false"
               >
                 <span>03</span> Read the latest block
+                <span aria-hidden="true">↗</span></button
+              ><button
+                type="button"
+                class="scenario"
+                data-scenario="redeploy"
+                aria-pressed="false"
+              >
+                <span>04</span> Redeploy, with a preview
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -240,7 +248,7 @@
             </h2>
           </div>
           <p>
-            Explore every registered tool in v0.2. Read the purpose, check its
+            Explore every registered tool. Read the purpose, check its
             access requirements, then bring it into your own MCP-compatible
             assistant.
           </p>
@@ -281,7 +289,14 @@
               data-category="Utilities"
               aria-pressed="false"
             >
-              Utilities
+              Utilities</button
+            ><button
+              type="button"
+              class="filter"
+              data-category="Write"
+              aria-pressed="false"
+            >
+              Opt-in changes
             </button>
           </div>
           <label class="search"
@@ -295,7 +310,7 @@
         </div>
         <div class="catalog-meta">
           <p id="tool-count" role="status">Loading tool catalog…</p>
-          <span>READ + LOCAL SIMULATION</span>
+          <span>READ · SIMULATE · OPT-IN WRITE</span>
         </div>
         <div id="tool-list" class="tool-grid"></div>
         <p id="empty-state" hidden>
@@ -310,16 +325,86 @@
           id="show-more"
           hidden
         >
-          Show all 39 tools <span aria-hidden="true">↓</span></button
+          Show all 50 tools <span aria-hidden="true">↓</span></button
         ><noscript
           ><p>
             The interactive catalog needs JavaScript.
             <a
-              href="https://github.com/ThothDivision/autheo-mcp/blob/main/src/autheo_mcp/server.py"
+              href="https://github.com/autheo-os/autheo-MCP/blob/main/src/autheo_mcp/server.py"
               >Read all registered tools in the source</a
             >.
           </p></noscript
         >
+      </section>
+      <section class="section wrap" id="changes" aria-labelledby="changes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 / DEPLOY AND CHANGE</p>
+            <h2 id="changes-title">
+              Look first.<br /><span class="serif">Then confirm.</span>
+            </h2>
+          </div>
+          <p>
+            Six tools can change DevHub. They are off until you start the server
+            with <code>AUTHEO_ENABLE_WRITES=1</code>, and each one asks for
+            confirmation on every call.
+          </p>
+        </div>
+        <ol class="flow">
+          <li>
+            <span>1</span>
+            <h3>Preview</h3>
+            <p>
+              Call the tool normally. It returns the exact request it would
+              send, with secret values hidden, and sends nothing.
+            </p>
+          </li>
+          <li>
+            <span>2</span>
+            <h3>Confirm</h3>
+            <p>
+              Call it again with <code>confirm=true</code>. Only then does
+              DevHub receive the change.
+            </p>
+          </li>
+          <li>
+            <span>3</span>
+            <h3>Follow</h3>
+            <p>
+              A deploy returns a build. Read it with
+              <code>autheo_devhub_get_build</code> and
+              <code>autheo_devhub_get_build_logs</code>.
+            </p>
+          </li>
+        </ol>
+        <ul class="write-tools" aria-label="Opt-in write tools">
+          <li><code>autheo_devhub_deploy_git</code> Deploy a Git repository</li>
+          <li><code>autheo_devhub_redeploy_project</code> Rebuild a project</li>
+          <li><code>autheo_devhub_promote_deployment</code> Promote or roll back</li>
+          <li><code>autheo_devhub_set_env_var</code> Set an environment variable</li>
+          <li><code>autheo_devhub_delete_env_var</code> Remove an environment variable</li>
+          <li><code>autheo_devhub_attach_domain</code> Attach a custom domain</li>
+        </ul>
+        <div class="status-card" aria-labelledby="status-title">
+          <div class="status-head">
+            <h3 id="status-title">Checked against DevHub at couchflare.com</h3>
+            <span>UPDATED 2026-12-05</span>
+          </div>
+          <table>
+            <caption class="sr-only">What has been tested against the hosted DevHub</caption>
+            <thead>
+              <tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Health, overview, mesh, nodes</th><td><b class="ok">Works</b></td><td>Read with an API key. The mesh shows one node today.</td></tr>
+              <tr><th scope="row">Project settings and builds</th><td><b class="ok">Works</b></td><td>Read by project name.</td></tr>
+              <tr><th scope="row">Write tools, preview</th><td><b class="ok">Works</b></td><td>Previews return the request and send nothing.</td></tr>
+              <tr><th scope="row">Listing deployments and projects</th><td><b class="warn">Workaround</b></td><td>The hosted API refuses this for an API key. Set <code>AUTHEO_DEVHUB_PROJECTS</code> to your project names.</td></tr>
+              <tr><th scope="row">Redeploy</th><td><b class="warn">Investigating</b></td><td>Two projects answered that they have no deployment to redeploy yet.</td></tr>
+              <tr><th scope="row">Chain writes</th><td><b class="soon">Coming soon</b></td><td>They arrive with the chain going live again in December 2026.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section
         class="quickstart-section"
@@ -329,7 +414,7 @@
         <div class="wrap">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">04 / MAKE THE CONNECTION</p>
+              <p class="eyebrow">05 / MAKE THE CONNECTION</p>
               <h2 id="quickstart-title">
                 Your next step:<br /><span class="serif"
                   >give your AI context.</span
@@ -338,8 +423,8 @@
             </div>
             <p>
               Run the Python server locally and connect an MCP client over
-              stdio. You’ll need Python 3.11+, Git, and the service endpoints
-              you want to inspect.
+              stdio. You’ll need Python 3.11+, Git, and, for DevHub, an API
+              key from your dashboard.
             </p>
           </div>
           <div class="setup-layout">
@@ -364,7 +449,7 @@
                     an automatically loaded file.
                   </p>
                   <a
-                    href="https://github.com/ThothDivision/autheo-mcp/blob/main/.env.example"
+                    href="https://github.com/autheo-os/autheo-MCP/blob/main/.env.example"
                     >Configuration reference ↗</a
                   >
                 </div>
@@ -415,7 +500,7 @@
               <noscript
                 ><p class="setup-note">
                   Enable JavaScript for platform commands, or
-                  <a href="https://github.com/ThothDivision/autheo-mcp#run"
+                  <a href="https://github.com/autheo-os/autheo-MCP#run"
                     >read the setup guide on GitHub</a
                   >.
                 </p></noscript
@@ -426,10 +511,11 @@
           <div class="boundary-note">
             <span aria-hidden="true">◇</span>
             <p>
-              <strong>Context, not custody.</strong> Autheo MCP v0.2 does not
-              submit transactions, purchase resources, allocate capacity, or
-              create deployments. Estimates are local calculations—not checkout
-              quotes. Live access depends on your endpoints and permissions.
+              <strong>Context first, custody never.</strong> Autheo MCP never holds
+              keys, submits chain transactions, buys resources or allocates
+              capacity. The only changes are the six DevHub tools you switch
+              on, and each one needs a confirmation. Estimates are local
+              calculations, not checkout quotes.
             </p>
           </div>
         </div>
@@ -460,9 +546,11 @@
               >
             </summary>
             <p>
-              Not with v0.2. Registered tools are read-only or local
-              simulations. Marketplace settlement records are inspected, not
-              payment-verified; DevHub deployments are inspected, not created.
+              Deploying to DevHub, yes, once you opt in. Start the server with
+              <code>AUTHEO_ENABLE_WRITES=1</code> and each change previews
+              first, then needs <code>confirm=true</code>. Buying resources and
+              chain transactions are not available: Marketplace settlement
+              records are only inspected, and chain writes come with the chain.
             </p>
           </details>
           <details>
@@ -487,7 +575,7 @@
               this site does not host the Python MCP server.
             </p>
             <a
-              href="https://github.com/SolutionsAsService/autheo-mcp-site#deploy-on-vercel"
+              href="https://github.com/autheo-os/autheo-mcp-site#deploy-on-vercel"
               >Read deployment instructions ↗</a
             >
           </details>
@@ -518,12 +606,12 @@
     <footer class="footer wrap">
       <a class="brand" href="#">autheo<span class="brand-tag">MCP</span></a>
       <p>
-        Frontend &amp; v0.2 integration by
+        Frontend &amp; integration by
         <a href="https://github.com/SolutionsAsService"
           >SolutionsAsService ↗</a
         >
       </p>
-      <a href="https://github.com/SolutionsAsService/autheo-mcp-site"
+      <a href="https://github.com/autheo-os/autheo-mcp-site"
         >Website source ↗</a
       >
     </footer>
