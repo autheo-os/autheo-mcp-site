@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site" / "catalog.json"
-WRITE = {"autheo_devhub_deploy_git", "autheo_devhub_redeploy_project", "autheo_devhub_promote_deployment", "autheo_devhub_set_env_var", "autheo_devhub_delete_env_var", "autheo_devhub_attach_domain"}
+WRITE = {"autheo_devhub_deploy_git", "autheo_devhub_redeploy_project", "autheo_devhub_promote_deployment", "autheo_devhub_set_env_var", "autheo_devhub_delete_env_var", "autheo_devhub_attach_domain", "autheo_devhub_delete_project"}
 LOCAL = {"autheo_get_server_info", "autheo_get_integration_guide", "autheo_marketplace_categories"}
 CHAIN = {"autheo_get_network_status", "autheo_get_latest_block", "autheo_get_block", "autheo_get_transaction", "autheo_get_account", "autheo_get_balance"}
 LEGACY = {"autheo_compute_search", "autheo_storage_search", "autheo_get_provider", "autheo_get_provider_reputation"}

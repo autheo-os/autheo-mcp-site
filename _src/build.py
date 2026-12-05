@@ -29,6 +29,7 @@ reads = Counter(t["category"] for t in CATALOG if t["mode"] != "Write")
 writes = [t for t in CATALOG if t["mode"] == "Write"]
 TOTAL, N_READ, N_WRITE = len(CATALOG), len(CATALOG) - len(writes), len(writes)
 RESOURCES = 5
+WORD = {6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}
 
 PAGES = [("index.html", "Home"), ("tools.html", "Tools"), ("deploy.html", "Deploy & change"), ("quickstart.html", "Quickstart")]
 
@@ -234,6 +235,7 @@ def page_deploy() -> str:
         "autheo_devhub_set_env_var": "Set an environment variable (the value is never echoed)",
         "autheo_devhub_delete_env_var": "Remove an environment variable",
         "autheo_devhub_attach_domain": "Attach a custom domain to a project",
+        "autheo_devhub_delete_project": "Permanently delete a project; needs the project name repeated as confirm_name",
     }
     rows = [
         ("Health, overview, mesh, nodes", "ok", "Works", "Read with an API key. The mesh shows one node today."),
@@ -241,6 +243,7 @@ def page_deploy() -> str:
         ("Deploy a Git repository", "ok", "Works", "Deployed a public repo to a new project and followed the build to ready. A taken name gets a short suffix and a retry."),
         ("Redeploy a project", "ok", "Works", "The host's redeploy route answers 404, so the tool falls back to a git deploy with <code>redeploy=true</code>. Pass the project's <code>build_id</code>."),
         ("Write tools, preview", "ok", "Works", "A preview returns the request and sends nothing."),
+        ("Delete a project", "ok", "Works", "Deleted a test project through the tool, with cascade cleanup reported complete."),
         ("Listing deployments and projects", "warn", "Workaround", "The hosted API refuses this for an API key. Set <code>AUTHEO_DEVHUB_PROJECTS</code> to your project names."),
         ("Chain writes", "soon", "Coming soon", "They arrive with the chain going live again in December 2026."),
     ]
@@ -248,7 +251,7 @@ def page_deploy() -> str:
     wl = "".join(f"<li><code>{n}</code>{E(names[n])}</li>" for n in names if n in {t["name"] for t in writes})
     s += f"""<div class="wrap">
 <div class="pagehead"><p class="eyebrow">Deploy and change</p><h1>Look first. Then confirm.</h1>
-<p>Six tools can change DevHub. They are off until you start the server with <code>AUTHEO_ENABLE_WRITES=1</code>, and each call is a preview until it carries <code>confirm=true</code>.</p></div>
+<p>{WORD[N_WRITE].capitalize()} tools can change DevHub. They are off until you start the server with <code>AUTHEO_ENABLE_WRITES=1</code>, and each call is a preview until it carries <code>confirm=true</code>.</p></div>
 <section class="section" style="padding-top:36px" aria-labelledby="flow">
 <h2 id="flow">The flow</h2>
 <ol class="steps">
@@ -267,7 +270,7 @@ autheo_devhub_wait_for_build {{ "build_id": "dpl-…" }}
 → state: "ready", alias: "calm-heron-3fa9.apps.autheo.com"</code></pre>
 </section>
 <section class="section" aria-labelledby="six">
-<h2 id="six">The six tools</h2>
+<h2 id="six">The {WORD[N_WRITE]} tools</h2>
 <ul class="wtools">{wl}</ul>
 </section>
 <section class="section" aria-labelledby="st">
@@ -301,13 +304,13 @@ py -3 -m venv .venv
         "env": {"AUTHEO_PROFILE": "dev", "AUTHEO_DEVHUB_PROJECTS": "my-app",
                 "AUTHEO_MARKETPLACE_API_URL": "https://marketplace.example.com",
                 "AUTHEO_RPC_URL": "https://rpc.example.com", "AUTHEO_REST_URL": "https://rest.example.com"}}}}, indent=2),
-     "Replace the example URLs and the path. On Windows use the absolute .venv\\Scripts\\python.exe path. Put AUTHEO_HIVE_API_KEY in your client's secure environment settings, and add AUTHEO_ENABLE_WRITES=1 only if you want the six DevHub change tools."),
+     "Replace the example URLs and the path. On Windows use the absolute .venv\\Scripts\\python.exe path. Put AUTHEO_HIVE_API_KEY in your client's secure environment settings, and add AUTHEO_ENABLE_WRITES=1 only if you want the DevHub change tools."),
 ]
 ENV = [
     ("AUTHEO_PROFILE", "<code>dev</code> points DevHub at the hosted couchflare.com; the default <code>local</code> uses 127.0.0.1:8786."),
     ("AUTHEO_HIVE_API_KEY", "A DevHub API key from Settings → API keys. Keep it in your client's secure environment, never in tool arguments."),
     ("AUTHEO_DEVHUB_PROJECTS", "Comma-separated project names, used for discovery when the host refuses to list deployments for an API key."),
-    ("AUTHEO_ENABLE_WRITES", "Set to <code>1</code> to register the six DevHub change tools. Off by default."),
+    ("AUTHEO_ENABLE_WRITES", "Set to <code>1</code> to register the DevHub change tools. Off by default."),
     ("AUTHEO_MARKETPLACE_API_URL", "Marketplace origin. Unset by default; public listing reads need no session."),
     ("AUTHEO_RPC_URL / AUTHEO_REST_URL", "CometBFT RPC and Cosmos REST for chain reads."),
 ]

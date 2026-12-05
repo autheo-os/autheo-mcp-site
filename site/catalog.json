@@ -327,6 +327,30 @@
     ]
   },
   {
+    "name": "autheo_devhub_delete_project",
+    "category": "DevHub",
+    "mode": "Write",
+    "description": "Permanently delete a project with its deployments and settings, across the mesh. This cannot be undone and the name is not reusable. Previews unless confirm=true, and confirm=true also needs confirm_name to equal project exactly.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
+    "inputs": [
+      {
+        "name": "project",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "confirm_name",
+        "type": "str | None",
+        "required": false
+      },
+      {
+        "name": "confirm",
+        "type": "bool",
+        "required": false
+      }
+    ]
+  },
+  {
     "name": "autheo_devhub_deploy_git",
     "category": "DevHub",
     "mode": "Write",
