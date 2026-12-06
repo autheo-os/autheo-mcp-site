@@ -91,7 +91,7 @@
     "name": "autheo_devhub_redeploy_project",
     "category": "DevHub",
     "mode": "Write",
-    "description": "Rebuild a project's latest source with its current settings. If DevHub answers 404 (no deployment to redeploy, seen on the hosted DevHub), pass build_id of an earlier build of this project and the repository is deployed again with redeploy=true. Previews unless confirm=true.",
+    "description": "Rebuild a project's latest source with its current settings. If DevHub answers 404 (seen on the hosted DevHub), the repository remembered from an earlier deploy through this MCP (or the one behind build_id) is deployed again with redeploy=true. Previews unless confirm=true.",
     "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
     "inputs": [
       {
@@ -317,6 +317,83 @@
     ]
   },
   {
+    "name": "autheo_devhub_create_database",
+    "category": "DevHub",
+    "mode": "Write",
+    "description": "Provision a database (postgres, redis, blob, queue, vector, pubsub, realtime, sqlite or supabase) for a project. Creating is idempotent per project, name and kind. With wait=true the confirmed call waits up to 90 seconds for it to become ready. The connection string is injected into the project's environment by DevHub and is never returned here. Previews unless confirm=true.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
+    "inputs": [
+      {
+        "name": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "project",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "kind",
+        "type": "str",
+        "required": false
+      },
+      {
+        "name": "region",
+        "type": "str | None",
+        "required": false
+      },
+      {
+        "name": "wait",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "confirm",
+        "type": "bool",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_database_health",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Check a database's health by id or name: healthy only when status is ready and mode is live, with the problems found and engine metrics when this DevHub serves them.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "database",
+        "type": "str",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_delete_database",
+    "category": "DevHub",
+    "mode": "Write",
+    "description": "Permanently delete a database and its data, by id or name. This cannot be undone. Previews unless confirm=true, and confirm=true also needs confirm_name to equal the database's name exactly.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
+    "inputs": [
+      {
+        "name": "database",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "confirm_name",
+        "type": "str | None",
+        "required": false
+      },
+      {
+        "name": "confirm",
+        "type": "bool",
+        "required": false
+      }
+    ]
+  },
+  {
     "name": "autheo_devhub_delete_env_var",
     "category": "DevHub",
     "mode": "Write",
@@ -428,6 +505,20 @@
     ]
   },
   {
+    "name": "autheo_devhub_get_database",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Read one database by id or name: kind, project, status, region, replicas and connection facts. Credentials are never returned.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "database",
+        "type": "str",
+        "required": true
+      }
+    ]
+  },
+  {
     "name": "autheo_devhub_get_deployment",
     "category": "DevHub",
     "mode": "Read",
@@ -498,6 +589,25 @@
     ]
   },
   {
+    "name": "autheo_devhub_list_databases",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "List the account's databases (postgres, redis, blob, queue, vector, pubsub, realtime, sqlite, supabase), optionally for one project or kind. Secrets are never returned: only host, port, database and user, plus the names of the env vars an app receives.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "project",
+        "type": "str | None",
+        "required": false
+      },
+      {
+        "name": "kind",
+        "type": "str | None",
+        "required": false
+      }
+    ]
+  },
+  {
     "name": "autheo_devhub_list_domains",
     "category": "DevHub",
     "mode": "Read",
@@ -538,6 +648,25 @@
     "inputs": [
       {
         "name": "deployment_id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "confirm",
+        "type": "bool",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_rotate_database_credentials",
+    "category": "DevHub",
+    "mode": "Write",
+    "description": "Rotate a database's credentials, by id or name. Running apps keep the old values until they are redeployed. New values are never returned. Previews unless confirm=true.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
+    "inputs": [
+      {
+        "name": "database",
         "type": "str",
         "required": true
       },

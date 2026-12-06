@@ -7,7 +7,7 @@ export const UPDATED = '2026-12-05';
 export const RESOURCES = 5;
 export const CATALOG = catalog;
 export const CATS = ['Blockchain', 'Marketplace', 'DevHub', 'Utilities'];
-export const WORD = { 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' };
+export const WORD = { 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
 
 export const WRITES = catalog.filter((t) => t.mode === 'Write');
 export const TOTAL = catalog.length;
@@ -26,17 +26,21 @@ export const WRITE_BLURBS = {
   autheo_devhub_delete_env_var: 'Remove an environment variable',
   autheo_devhub_attach_domain: 'Attach a custom domain to a project',
   autheo_devhub_delete_project: 'Permanently delete a project; needs the project name repeated as confirm_name',
+  autheo_devhub_create_database: 'Provision a Postgres, Redis or other database for a project; secrets are never returned',
+  autheo_devhub_delete_database: 'Permanently delete a database; needs its name repeated as confirm_name',
+  autheo_devhub_rotate_database_credentials: 'Rotate the credentials of a database; new values are never returned',
 };
 
 export const STATUS_ROWS = [
   ['Health, overview, mesh, nodes', 'ok', 'Works', 'Read with an API key. The mesh shows one node today.'],
   ['Project settings and builds', 'ok', 'Works', 'Read by project name; wait_for_build follows a build to ready.'],
   ['Deploy a Git repository', 'ok', 'Works', 'Deployed a public repo to a new project and followed the build to ready. A taken name gets a short suffix and a retry.'],
-  ['Redeploy a project', 'ok', 'Works', "The host's redeploy route answers 404, so the tool falls back to a git deploy with redeploy=true. Pass the project's build_id."],
+  ['Redeploy a project', 'ok', 'Works', "The host's redeploy route answers 404, so the tool deploys the remembered repository again with redeploy=true; no build_id is needed for projects deployed through the MCP."],
+  ['Databases', 'ok', 'Works', 'Created a Postgres and a Redis database through the tool, read their health, then deleted both. Secrets are never returned. Engine metrics are not served by the hosted DevHub yet.'],
   ['Write tools, preview', 'ok', 'Works', 'A preview returns the request and sends nothing.'],
   ['Delete a project', 'ok', 'Works', 'Deleted a test project through the tool, with cascade cleanup reported complete.'],
   ['Check a name, list projects, wait for a build', 'ok', 'Works', 'check_project_name and the project listing use the account list; a deploy with no name gets one derived from the repository, and wait=true returns the build state and url.'],
-  ['Listing deployments', 'warn', 'Workaround', 'The hosted API refuses the deployment listing for an API key. Projects are listed from the gitops listing instead; AUTHEO_DEVHUB_PROJECTS is only a fallback.'],
+  ['Listing deployments', 'ok', 'Works', 'The hosted API refuses the deployments route for an API key, so the listing is built from the production deployment of each project in the gitops listing.'],
   ['Chain writes', 'soon', 'Coming soon', 'They arrive with the chain going live again in December 2026.'],
 ];
 
