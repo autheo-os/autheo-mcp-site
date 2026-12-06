@@ -35,6 +35,7 @@ export const STATUS_ROWS = [
   ['Redeploy a project', 'ok', 'Works', "The host's redeploy route answers 404, so the tool falls back to a git deploy with redeploy=true. Pass the project's build_id."],
   ['Write tools, preview', 'ok', 'Works', 'A preview returns the request and sends nothing.'],
   ['Delete a project', 'ok', 'Works', 'Deleted a test project through the tool, with cascade cleanup reported complete.'],
+  ['Check a name, list projects, wait for a build', 'ok', 'Works', 'check_project_name and the project listing use the account list; a deploy with no name gets one derived from the repository, and wait=true returns the build state and url.'],
   ['Listing deployments and projects', 'warn', 'Workaround', 'The hosted API refuses this for an API key. Set AUTHEO_DEVHUB_PROJECTS to your project names.'],
   ['Chain writes', 'soon', 'Coming soon', 'They arrive with the chain going live again in December 2026.'],
 ];
