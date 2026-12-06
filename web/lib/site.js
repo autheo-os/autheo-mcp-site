@@ -36,7 +36,7 @@ export const STATUS_ROWS = [
   ['Write tools, preview', 'ok', 'Works', 'A preview returns the request and sends nothing.'],
   ['Delete a project', 'ok', 'Works', 'Deleted a test project through the tool, with cascade cleanup reported complete.'],
   ['Check a name, list projects, wait for a build', 'ok', 'Works', 'check_project_name and the project listing use the account list; a deploy with no name gets one derived from the repository, and wait=true returns the build state and url.'],
-  ['Listing deployments and projects', 'warn', 'Workaround', 'The hosted API refuses this for an API key. Set AUTHEO_DEVHUB_PROJECTS to your project names.'],
+  ['Listing deployments', 'warn', 'Workaround', 'The hosted API refuses the deployment listing for an API key. Projects are listed from the gitops listing instead; AUTHEO_DEVHUB_PROJECTS is only a fallback.'],
   ['Chain writes', 'soon', 'Coming soon', 'They arrive with the chain going live again in December 2026.'],
 ];
 
