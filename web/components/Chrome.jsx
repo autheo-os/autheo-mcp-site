@@ -1,8 +1,6 @@
+import { Logo } from './Logo';
 import { NAV, REPO, SITE_REPO, TOTAL, RESOURCES, UPDATED } from '../lib/site';
 
-const Logo = () => (
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 14 5h5l10 21h-7L16.5 14 11 26z" fill="currentColor" /><path d="M14 23h5v5h-5z" fill="currentColor" /></svg>
-);
 
 export function Header({ page }) {
   return (

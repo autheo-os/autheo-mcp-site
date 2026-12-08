@@ -1,6 +1,8 @@
 import { Page } from '../components/Chrome';
+import { Logo } from '../components/Logo';
+import CopySnippets from '../components/CopySnippets';
 import { figureDesktop, figureMobile } from '../lib/figure';
-import { READS, TOTAL, N_WRITE, WORD } from '../lib/site';
+import { READS, TOTAL, N_WRITE, N_READ, RESOURCES, SETUPS } from '../lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -9,17 +11,22 @@ export default function Home() {
     <Page page="index.html">
       <div className="wrap">
         <section className="hero" aria-labelledby="h1">
+          <div className="mark" aria-hidden="true"><Logo /></div>
           <p className="eyebrow">The Autheo context layer</p>
           <h1 id="h1">Your AI, wired into <em>Autheo.</em></h1>
-          <div className="herorow">
-            <p className="lede">Read the chain, browse the Marketplace and inspect DevHub. Opt in, and it deploys too: every change previews first and needs your confirm.</p>
-            <div className="cta"><a className="btn" href="quickstart.html">Start building</a><a className="btn ghost" href="tools.html">Explore {TOTAL} tools</a></div>
-          </div>
+          <p className="lede">Read the chain, browse the Marketplace and inspect DevHub. Opt in, and it deploys too: every change previews first and needs your confirm.</p>
+          <div className="cta"><a className="btn" href="quickstart.html">Start building</a><a className="btn ghost" href="tools.html">Explore {TOTAL} tools</a></div>
+          <ul className="stats" aria-label="At a glance">
+            <li><b>{TOTAL}</b><span>tools</span></li>
+            <li><b>{N_READ}</b><span>read-only</span></li>
+            <li><b>{N_WRITE}</b><span>need confirm</span></li>
+            <li><b>{RESOURCES}</b><span>resources</span></li>
+          </ul>
           <div className="fig" dangerouslySetInnerHTML={{ __html: figureDesktop() + figureMobile() }} />
           <p className="figcap">Counts are read tools per domain, computed from the catalog. Orange is the confirm gate.</p>
         </section>
 
-        <section className="section" aria-labelledby="dom">
+        <section className="section center" aria-labelledby="dom">
           <h2 id="dom">Three places it can reach.</h2>
           <p className="lead">Each domain has its own page of tools, with what it needs to run.</p>
           <div className="grid3">
@@ -29,7 +36,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="how">
+        <section className="section center" aria-labelledby="how">
           <h2 id="how">Look first. Then confirm.</h2>
           <p className="lead">The {N_WRITE} tools that change DevHub are off until you start the server with <code>AUTHEO_ENABLE_WRITES=1</code>. Even then each call is a preview until you say so.</p>
           <ol className="steps">
@@ -38,6 +45,13 @@ export default function Home() {
             <li><b>3</b><h3>Follow</h3><p>A deploy returns a build. <code>autheo_devhub_wait_for_build</code> and <code>autheo_devhub_get_build_logs</code> show it through.</p></li>
           </ol>
           <p style={{ marginTop: 22 }}><a className="btn ghost" href="deploy.html">What works today, tested against couchflare.com →</a></p>
+        </section>
+
+        <section className="section center" aria-labelledby="go">
+          <h2 id="go">Connect it in minutes.</h2>
+          <p className="lead">Python 3.11+ and Git. Your MCP client starts the server over stdio, so there is nothing to host.</p>
+          <div className="left"><CopySnippets setups={[SETUPS[0]]} /></div>
+          <p style={{ marginTop: 22 }}><a className="btn" href="quickstart.html">Full quickstart, Windows and client config</a></p>
         </section>
       </div>
     </Page>

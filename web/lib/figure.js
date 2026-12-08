@@ -19,7 +19,7 @@ export function figureDesktop() {
   }
   o.push('<path class="flow" style="stroke:#e8f1ee" d="M262 220 H 400"/>');
   o.push('<g><rect class="tile" x="40" y="176" width="222" height="88" rx="14" style="stroke:#27403f"/><text x="64" y="212" font-size="13" class="mono dim" letter-spacing="1.5">YOUR AI</text><text x="64" y="240" font-size="20" font-weight="700">Assistant</text></g>');
-  o.push('<g><rect x="400" y="160" width="120" height="120" rx="24" fill="#0d1a1c" stroke="#00fed9" stroke-width="2"/><path d="M436 252 458 196h10l22 56h-14l-13-36-13 36z" fill="#00fed9" transform="translate(4,0)"/><text x="460" y="298" text-anchor="middle" font-size="15" font-weight="700">autheo MCP</text>' +
+  o.push('<g><rect x="400" y="160" width="120" height="120" rx="24" fill="#0d1a1c" stroke="#00fed9" stroke-width="2"/><g transform="translate(460,218) scale(1.6) translate(-16,-16)"><g fill="none" stroke="#00fed9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 27 16 5 28.5 27"/><path d="M3.5 27 10 14l6 8 6-8 6.5 13"/></g><circle cx="16" cy="4.6" r="2.6" fill="#ff6a5c"/></g><text x="460" y="298" text-anchor="middle" font-size="15" font-weight="700">autheo MCP</text>' +
     `<text x="460" y="318" text-anchor="middle" font-size="13" class="mono dim">${TOTAL} tools</text></g>`);
   o.push(`<g><rect x="372" y="346" width="176" height="44" rx="22" fill="none" stroke="#b9c4bf" stroke-width="1.5" stroke-dasharray="4 4"/><text x="460" y="373" text-anchor="middle" font-size="14" style="fill:#b9c4bf">+ ${U} helpers</text></g>`);
   for (const [name, col, y, n, sub, href] of tiles) {
