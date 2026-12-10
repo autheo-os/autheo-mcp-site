@@ -1043,7 +1043,7 @@
     "name": "autheo_devhub_format_template",
     "category": "DevHub",
     "mode": "Read",
-    "description": "Return every file of a DevHub-format-compatible static project (root and inner vercel.json, fluid.json, root redirect, .vercelignore, starter site) so an agent can start a project that deploys on DevHub as is. Writes nothing; apps are served at https://<project>.couchflare.app.",
+    "description": "Return every file of a DevHub-format-compatible static project (one vercel.json, fluid.json, root redirect, .vercelignore, starter site) so an agent can start a project that deploys on DevHub as is. Writes nothing; apps are served at https://<project>.couchflare.app.",
     "access": "No credentials and no network. Pure and read-only; the agent writes the files.",
     "inputs": [
       {
