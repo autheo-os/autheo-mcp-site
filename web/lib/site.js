@@ -36,7 +36,7 @@ export const STATUS_ROWS = [
   ['Project settings and builds', 'ok', 'Works', 'Read by project name; wait_for_build follows a build to ready.'],
   ['Deploy a Git repository', 'ok', 'Works', 'Deployed a public repo to a new project and followed the build to ready. A taken name gets a short suffix and a retry.'],
   ['Redeploy a project', 'ok', 'Works', "The host's redeploy route answers 404, so the tool deploys the remembered repository again with redeploy=true; no build_id is needed for projects deployed through the MCP."],
-  ['Databases', 'ok', 'Works', 'Deployed DataDeck (Next.js with Postgres) and a Postgres database through the tool; health reported ready, live and attached. Secrets are never returned. The hosted DevHub does not serve engine metrics or the SQL console yet, and https for *.apps.autheo.com fails the TLS handshake at the edge.'],
+  ['Databases', 'ok', 'Works', 'Deployed DataDeck (Next.js with Postgres) and a Postgres database through the tool; health reported ready, live and attached. Secrets are never returned. The hosted DevHub does not serve engine metrics or the SQL console yet, Apps are served at <project>.couchflare.app.'],
   ['Write tools, preview', 'ok', 'Works', 'A preview returns the request and sends nothing.'],
   ['Delete a project', 'ok', 'Works', 'Deleted a test project through the tool, with cascade cleanup reported complete.'],
   ['Check a name, list projects, wait for a build', 'ok', 'Works', 'check_project_name and the project listing use the account list; a deploy with no name gets one derived from the repository, and wait=true returns the build state and url.'],
@@ -51,7 +51,7 @@ autheo_devhub_deploy_git { "repo_url": "https://github.com/you/site", "confirm":
 → build_id: "dpl-…", project: "calm-heron-3fa9"
 
 autheo_devhub_wait_for_build { "build_id": "dpl-…" }
-→ state: "ready", alias: "calm-heron-3fa9.apps.autheo.com"`;
+→ state: "ready", url: "https://calm-heron-3fa9.couchflare.app"`;
 
 export const SETUPS = [
   ['macOS / Linux', `git clone https://github.com/autheo-os/autheo-MCP.git
@@ -76,7 +76,7 @@ py -3 -m venv .venv
 ];
 
 export const ENV = [
-  ['AUTHEO_PROFILE', 'dev points DevHub at the hosted couchflare.com; the default local uses 127.0.0.1:8786.'],
+  ['AUTHEO_PROFILE', 'dev points DevHub at the hosted couchflare.com (dashboard and API) and serves apps from <project>.couchflare.app; the default local uses 127.0.0.1:8786.'],
   ['AUTHEO_HIVE_API_KEY', "A DevHub API key from Settings → API keys. Keep it in your client's secure environment, never in tool arguments."],
   ['AUTHEO_DEVHUB_PROJECTS', 'Comma-separated project names, used for discovery when the host refuses to list deployments for an API key.'],
   ['AUTHEO_ENABLE_WRITES', 'Set to 1 to register the DevHub change tools. Off by default.'],
