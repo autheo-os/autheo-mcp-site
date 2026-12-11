@@ -21,6 +21,18 @@ export const CAT_TOTAL = Object.fromEntries(CATS.map((c) => [c, catalog.filter((
 
 export const NAV = [['index.html', 'Home'], ['tools.html', 'Tools'], ['deploy.html', 'Deploy & change'], ['quickstart.html', 'Quickstart']];
 
+export const TESTNET_TOOLS = catalog.filter((t) => t.category === 'Testnet');
+export const TESTNET_BLURBS = {
+  autheo_testnet_status: 'Live health: chain id 21270, blocks, gas, sync, app version, faucet',
+  autheo_testnet_balance: 'THEO balance for a 0x or tautheo1 address',
+  autheo_testnet_evm_rpc: 'Read-only EVM JSON-RPC: blocks, receipts, code, eth_call, logs',
+  autheo_testnet_cosmos_query: 'Cosmos REST: validators, supply, governance, node info',
+  autheo_testnet_explorer: 'Blockscout API: blocks, transactions, addresses, contracts',
+  autheo_testnet_faucet_info: 'Where to get test THEO (a web form; not automated)',
+  autheo_testnet_send_raw_transaction: 'Relay an EVM transaction you already signed (opt-in, confirm=true)',
+  autheo_testnet_broadcast_cosmos_tx: 'Relay a signed Cosmos transaction (opt-in, confirm=true)',
+};
+
 export const WRITE_BLURBS = {
   autheo_devhub_deploy_git: 'Deploy a public Git repository; leave the name empty for a random one',
   autheo_devhub_redeploy_project: "Rebuild a project, with a fallback when the host's redeploy route fails",

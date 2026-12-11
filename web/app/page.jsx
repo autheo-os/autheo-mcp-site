@@ -2,7 +2,7 @@ import { Page } from '../components/Chrome';
 import { Logo } from '../components/Logo';
 import CopySnippets from '../components/CopySnippets';
 import { figureDesktop, figureMobile } from '../lib/figure';
-import { READS, TOTAL, N_WRITE, N_READ, N_CONFIRM, N_RELAY, RESOURCES, SETUPS } from '../lib/site';
+import { READS, TOTAL, N_WRITE, N_READ, N_CONFIRM, N_RELAY, TESTNET_TOOLS, TESTNET_BLURBS, RESOURCES, SETUPS } from '../lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -34,7 +34,12 @@ export default function Home() {
             <a className="dcard" data-c="marketplace" href="tools.html#marketplace"><span className="n">{READS.Marketplace}</span><h3>The Marketplace</h3><p>Listings, capacity, your orders, placement policies and settlement records. Estimates are local math, not quotes.</p><span className="go">See marketplace tools →</span></a>
             <a className="dcard" data-c="devhub" href="deploy.html"><span className="n">{READS.DevHub + N_WRITE}</span><h3>DevHub</h3><p>Nodes, builds, logs, domains and functions to read. Deploy, redeploy, promote, set env vars and delete projects when you opt in.</p><span className="go">See deploy &amp; change →</span></a>
           </div>
-          <p className="lead">There is also a public test network: {READS.Testnet} tools read the Autheo testnet, and {N_RELAY} opt-in tools relay a transaction you signed elsewhere. <a href="tools.html#testnet">See the testnet tools →</a></p>
+          <div className="tnet" data-c="testnet">
+            <h3>On the chain: the Autheo testnet</h3>
+            <p>Chain id 21270, live today. {READS.Testnet} tools read it with no credentials. {N_RELAY} more are opt-in and only relay a transaction you signed elsewhere.</p>
+            <ul className="wtools">{TESTNET_TOOLS.map((t) => <li key={t.name}><code>{t.name}</code>{TESTNET_BLURBS[t.name] || t.description}</li>)}</ul>
+            <a className="go" href="tools.html#testnet">See the testnet tools →</a>
+          </div>
         </section>
 
         <section className="section center" aria-labelledby="how">
