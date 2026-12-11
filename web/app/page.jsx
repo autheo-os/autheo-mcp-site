@@ -2,7 +2,7 @@ import { Page } from '../components/Chrome';
 import { Logo } from '../components/Logo';
 import CopySnippets from '../components/CopySnippets';
 import { figureDesktop, figureMobile } from '../lib/figure';
-import { READS, TOTAL, N_WRITE, N_READ, RESOURCES, SETUPS } from '../lib/site';
+import { READS, TOTAL, N_WRITE, N_READ, N_CONFIRM, N_RELAY, RESOURCES, SETUPS } from '../lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -19,7 +19,7 @@ export default function Home() {
           <ul className="stats" aria-label="At a glance">
             <li><b>{TOTAL}</b><span>tools</span></li>
             <li><b>{N_READ}</b><span>read-only</span></li>
-            <li><b>{N_WRITE}</b><span>need confirm</span></li>
+            <li><b>{N_CONFIRM}</b><span>need confirm</span></li>
             <li><b>{RESOURCES}</b><span>resources</span></li>
           </ul>
           <div className="fig" dangerouslySetInnerHTML={{ __html: figureDesktop() + figureMobile() }} />
@@ -34,6 +34,7 @@ export default function Home() {
             <a className="dcard" data-c="marketplace" href="tools.html#marketplace"><span className="n">{READS.Marketplace}</span><h3>The Marketplace</h3><p>Listings, capacity, your orders, placement policies and settlement records. Estimates are local math, not quotes.</p><span className="go">See marketplace tools →</span></a>
             <a className="dcard" data-c="devhub" href="deploy.html"><span className="n">{READS.DevHub + N_WRITE}</span><h3>DevHub</h3><p>Nodes, builds, logs, domains and functions to read. Deploy, redeploy, promote, set env vars and delete projects when you opt in.</p><span className="go">See deploy &amp; change →</span></a>
           </div>
+          <p className="lead">There is also a public test network: {READS.Testnet} tools read the Autheo testnet, and {N_RELAY} opt-in tools relay a transaction you signed elsewhere. <a href="tools.html#testnet">See the testnet tools →</a></p>
         </section>
 
         <section className="section center" aria-labelledby="how">

@@ -6,14 +6,17 @@ export const SITE_URL = 'https://autheo-mcp-site.shadw.app';
 export const UPDATED = '2026-12-05';
 export const RESOURCES = 5;
 export const CATALOG = catalog;
-export const CATS = ['Blockchain', 'Marketplace', 'DevHub', 'Utilities'];
+export const CATS = ['Blockchain', 'Testnet', 'Marketplace', 'DevHub', 'Utilities'];
 export const WORD = { 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
 
 export const WRITES = catalog.filter((t) => t.mode === 'Write');
 export const TOTAL = catalog.length;
 export const N_WRITE = WRITES.length;
-export const N_READ = TOTAL - N_WRITE;
-export const READS = Object.fromEntries(CATS.map((c) => [c, catalog.filter((t) => t.category === c && t.mode !== 'Write').length]));
+export const RELAYS = catalog.filter((t) => t.mode === 'Relay');
+export const N_RELAY = RELAYS.length;
+export const N_CONFIRM = N_WRITE + N_RELAY;
+export const N_READ = TOTAL - N_WRITE - N_RELAY;
+export const READS = Object.fromEntries(CATS.map((c) => [c, catalog.filter((t) => t.category === c && t.mode !== 'Write' && t.mode !== 'Relay').length]));
 export const CAT_TOTAL = Object.fromEntries(CATS.map((c) => [c, catalog.filter((t) => t.category === c).length]));
 
 export const NAV = [['index.html', 'Home'], ['tools.html', 'Tools'], ['deploy.html', 'Deploy & change'], ['quickstart.html', 'Quickstart']];

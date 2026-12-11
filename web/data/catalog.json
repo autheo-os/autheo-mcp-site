@@ -445,7 +445,7 @@
     "name": "autheo_devhub_deploy_git",
     "category": "DevHub",
     "mode": "Write",
-    "description": "Clone, build and deploy a public https Git repository to DevHub. Leave project empty for a readable name derived from the repository (the same name in the preview and the confirmed call, skipping names already in your account); if a name is taken a short suffix is added and the deploy retried. The preview says whether the name already exists. With wait=true the confirmed call waits (up to 4 minutes) for the build and returns its state and url. Previews unless confirm=true. target is production or preview; omit it to classify by branch.",
+    "description": "Clone, build and deploy a public https Git repository to DevHub. Leave project empty for a readable name derived from the repository (the same name in the preview and the confirmed call, skipping names already in your account); if a name is taken a short suffix is added and the deploy retried. The preview says whether the name already exists. With wait=true the confirmed call waits (up to 4 minutes) for the build and returns its state and url, streaming progress and build-log lines while it runs and probing the url when ready (the url is https://<project>.<apps domain>, which is <project>.couchflare.app on the dev profile). Previews unless confirm=true. target is production or preview; omit it to classify by branch.",
     "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Previews the request by default and sends it only with confirm=true. Needs DevHub credentials with write access.",
     "inputs": [
       {
@@ -486,6 +486,44 @@
       {
         "name": "confirm",
         "type": "bool",
+        "required": false
+      },
+      {
+        "name": "ctx",
+        "type": "Context | None",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_format_check",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Check a set of files against the DevHub static format before deploying. Pass {relative path: file text} for the repository (at least the config files and the site pages). Returns compatible true/false and one result per rule (ok, warn, fail) with the fix in the detail. Pure and read-only; nothing is uploaded.",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "files",
+        "type": "dict[str, str]",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "autheo_devhub_format_template",
+    "category": "DevHub",
+    "mode": "Read",
+    "description": "Return every file of a DevHub-format-compatible static project (template). Use this to start a new site that deploys on DevHub as is: root vercel.json, fluid.json, root index.html redirect, .vercelignore, and a site folder with index.html, styles.css and favicon.svg. Pure and read-only: it returns {path: text} and writes nothing; write the files yourself, then call autheo_devhub_format_check. Apps are served at https://<project>.couchflare.app. Args: project: Lower-case name (letters, digits, hyphens). Becomes fluid.json \"project\". site_dir: Folder served as is (default \"site\"; \"dist\" for generated output).",
+    "access": "Configured DevHub URL and Hive identity; scoped to the configured team.",
+    "inputs": [
+      {
+        "name": "project",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "site_dir",
+        "type": "str",
         "required": false
       }
     ]
@@ -1040,36 +1078,124 @@
     ]
   },
   {
-    "name": "autheo_devhub_format_template",
-    "category": "DevHub",
+    "name": "autheo_testnet_balance",
+    "category": "Testnet",
     "mode": "Read",
-    "description": "Return every file of a DevHub-format-compatible static project (one vercel.json, fluid.json, root redirect, .vercelignore, starter site) so an agent can start a project that deploys on DevHub as is. Writes nothing; apps are served at https://<project>.couchflare.app.",
-    "access": "No credentials and no network. Pure and read-only; the agent writes the files.",
+    "description": "THEO balance (18 decimals, denom aauth) of an Autheo testnet account. Accepts 0x... or tautheo1... addresses; other networks' prefixes are refused.",
+    "access": "Public Autheo testnet (chain id 21270). Fixed testnet endpoints, no credentials, nothing to configure.",
     "inputs": [
       {
-        "name": "project",
+        "name": "address",
+        "type": "str",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "autheo_testnet_broadcast_cosmos_tx",
+    "category": "Testnet",
+    "mode": "Relay",
+    "description": "Relay an already-signed, serialized Cosmos transaction (base64 TxRaw bytes) to the Autheo testnet in sync mode. Signs nothing. Checks the endpoint is chain autheo_21270-1 first. Previews unless confirm=true.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Relays a transaction that is already signed; the server holds no key. Checks the endpoint is the testnet, previews by default and sends only with confirm=true.",
+    "inputs": [
+      {
+        "name": "tx_bytes_b64",
         "type": "str",
         "required": true
       },
       {
-        "name": "site_dir",
-        "type": "str",
+        "name": "confirm",
+        "type": "bool",
         "required": false
       }
     ]
   },
   {
-    "name": "autheo_devhub_format_check",
-    "category": "DevHub",
+    "name": "autheo_testnet_cosmos_query",
+    "category": "Testnet",
     "mode": "Read",
-    "description": "Check a {path: text} file set against the DevHub static format and report each rule as ok, warn or fail with the fix. Nothing is uploaded.",
-    "access": "No credentials and no network. Pure and read-only; the agent writes the files.",
+    "description": "GET a Cosmos REST query on the testnet, for example /cosmos/staking/v1beta1/validators?pagination.limit=5, /cosmos/bank/v1beta1/supply, /cosmos/gov/v1/proposals, /cosmos/base/tendermint/v1beta1/node_info. Paths must start with /cosmos/, /ethermint/, /ibc/ or /autheo/. Custom Autheo modules (theoq, e2ee, license) are in genesis but their REST routes answer 'Not Implemented' today.",
+    "access": "Public Autheo testnet (chain id 21270). Fixed testnet endpoints, no credentials, nothing to configure.",
     "inputs": [
       {
-        "name": "files",
-        "type": "dict",
+        "name": "path",
+        "type": "str",
         "required": true
       }
     ]
+  },
+  {
+    "name": "autheo_testnet_evm_rpc",
+    "category": "Testnet",
+    "mode": "Read",
+    "description": "Call a read-only EVM JSON-RPC method on the testnet (eth_getBalance, eth_getBlockByNumber, eth_getTransactionReceipt, eth_getCode, eth_call, eth_estimateGas, eth_getLogs, eth_gasPrice, ...). Methods that sign or send are refused; use autheo_testnet_send_raw_transaction for a signed transaction.",
+    "access": "Public Autheo testnet (chain id 21270). Fixed testnet endpoints, no credentials, nothing to configure.",
+    "inputs": [
+      {
+        "name": "method",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "params",
+        "type": "list[Any] | None",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_testnet_explorer",
+    "category": "Testnet",
+    "mode": "Read",
+    "description": "GET the Blockscout explorer API (v2) of the testnet, for example /api/v2/stats, /api/v2/blocks, /api/v2/transactions, /api/v2/addresses/<0x...>, /api/v2/smart-contracts/<0x...>.",
+    "access": "Public Autheo testnet (chain id 21270). Fixed testnet endpoints, no credentials, nothing to configure.",
+    "inputs": [
+      {
+        "name": "path",
+        "type": "str",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "autheo_testnet_faucet_info",
+    "category": "Testnet",
+    "mode": "Read",
+    "description": "Where to get testnet THEO. The faucet is a web form that this server does not automate: open the URL, paste the address and submit it yourself. Pass an address to have it checked and normalised to 0x form first.",
+    "access": "Local. Returns the faucet web address; the faucet form is not automated.",
+    "inputs": [
+      {
+        "name": "address",
+        "type": "str | None",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_testnet_send_raw_transaction",
+    "category": "Testnet",
+    "mode": "Relay",
+    "description": "Relay an already-signed EVM transaction (0x hex) to the Autheo testnet. The server holds no key and signs nothing: sign elsewhere, pass the result. Checks the endpoint really is chain 21270 before sending. Previews unless confirm=true.",
+    "access": "Opt-in: the server must start with AUTHEO_ENABLE_WRITES=1. Relays a transaction that is already signed; the server holds no key. Checks the endpoint is the testnet, previews by default and sends only with confirm=true.",
+    "inputs": [
+      {
+        "name": "raw_tx",
+        "type": "str",
+        "required": true
+      },
+      {
+        "name": "confirm",
+        "type": "bool",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "autheo_testnet_status",
+    "category": "Testnet",
+    "mode": "Read",
+    "description": "Live health check of the Autheo testnet: EVM chain id (21270), block heights, gas price, sync state, node app version, bonded stake, explorer totals and faucet reachability. Each service is probed separately, so one outage is named in `errors` and does not hide the rest.",
+    "access": "Public Autheo testnet (chain id 21270). Fixed testnet endpoints, no credentials, nothing to configure.",
+    "inputs": []
   }
 ]
